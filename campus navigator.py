@@ -1,23 +1,22 @@
 import heapq
 
-names = {"A":"Server Room","B":"Lab 1","C":"Lab 2","D":"Hall 1","E":"Hall 2","F":"Library"}
-
-edges = [("A","B",4),("A","C",3),("B","C",2),("B","D",7),("C","D",5),
+names={"A":"Server Room","B":"Lab 1","C":"Lab 2","D":"Hall 1","E":"Hall 2","F":"Library"}
+edges=[("A","B",4),("A","C",3),("B","C",2),("B","D",7),("C","D",5),
          ("C","E",8),("D","E",2),("D","F",6),("E","F",3)]
 
-graph = {v:[] for v in names}
+graph={v:[] for v in names}
 for u,v,w in edges:
     graph[u].append((v,w))
     graph[v].append((u,w))
 
 def dijkstra(graph,s):
-    d = {v:float("inf") for v in graph}
-    par = {}
+    d={v:float("inf") for v in graph}
+    par= {}
     d[s]=0
     Q = [(0,s)]
-    done = set()
+    done=set()
     while Q:
-        x,u = heapq.heappop(Q)
+        x,u= heapq.heappop(Q)
         if u in done: continue
         done.add(u)
         print("Settle",u,"d =",d[u])
